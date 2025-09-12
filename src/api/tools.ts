@@ -5,4 +5,3 @@
 import { apiFetch } from '../../coreApi/client';
 
 export const getTools = () => apiFetch('tools');
-// export const getToolById = (id: string) => apiFetch(`tools/${id}`);
