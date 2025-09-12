@@ -12,16 +12,13 @@ if (!localStorage.getItem('_api_base')) {
 const handleApiError = async (response: Response, endpoint: string) => {
   // Don't auto-logout on 401 from login, as it's an expected "invalid credentials" error
   if (response.status === 401 && !endpoint.startsWith('login')) {
-    console.error('Authentication error. Logging out.');
-    localStorage.removeItem('_token');
-    window.location.reload();
-    console.warn('Session expired. Please log in again.');
+    const error = new Error('Your session has expired. Please return to the main application and log in again.');
+    return Promise.reject(error);
   }
 
   let errorBody = 'Could not read error body.';
   try {
     errorBody = await response.text();
-    console.error(`[API] Error body from ${endpoint}:`, errorBody);
   } catch (e) {
     console.error(`[API] Failed to parse error body from ${endpoint}:`, e);
   }
@@ -29,7 +26,6 @@ const handleApiError = async (response: Response, endpoint: string) => {
   const error = new Error(`API Error: ${response.status} ${response.statusText}.`);
   // Attach body for further debugging if needed, but don't include in message to avoid huge error messages
   (error as any).body = errorBody;
-  console.error('[API] Rejecting with error:', error);
   return Promise.reject(error);
 };
 
@@ -46,12 +42,6 @@ export const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
   const token = localStorage.getItem('_token');
   const company = localStorage.getItem('_company');
   const fullUrl =`${baseUrl}/api/${endpoint}`;
-
-  console.log(`[API] Making request to: ${endpoint}`, {
-    method: options.method || 'GET',
-    body: options.body ? JSON.parse(options.body as string) : 'No body',
-  });
-
   const defaultHeaders: Record<string, string> = {
     'Content-Type': 'application/json',
     'X-Anymaint': '1',
@@ -73,10 +63,8 @@ export const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
       },
     });
 
-    console.log(`[API] Response from ${endpoint}: Status ${response.status}`);
 
     if (!response.ok) {
-      console.error(`[API] Response not OK (${response.status}) for ${endpoint}.`);
       return handleApiError(response, endpoint);
     }
 
@@ -85,21 +73,16 @@ export const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
       const responseText = await response.text();
       try {
         const jsonResponse = JSON.parse(responseText);
-        console.log(`[API] Parsed JSON response from ${endpoint}:`, jsonResponse);
         return jsonResponse;
       } catch (jsonError) {
-        console.error(`[API] Failed to parse JSON from ${endpoint}:`, jsonError);
-        console.error(`[API] Response text that failed JSON parsing:`, responseText);
         throw new Error('Failed to parse JSON response from server.');
       }
     }
-    
+
     const textResponse = await response.text();
-    console.log(`[API] Parsed text response from ${endpoint}:`, textResponse);
     return textResponse;
 
   } catch (error) {
-    console.error(`[API] Network or other fetch error for ${endpoint}:`, error);
     throw error;
   }
 };
