@@ -6,7 +6,7 @@ import React, { useState, useEffect } from 'react';
 import LoginForm from './components/LoginForm';
 import PluginForm from './components/PluginForm';
 import App from '../src/App';
-import api from '../api';
+import * as auth from '../coreApi/auth';
 
 function AuthModule() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -40,7 +40,7 @@ function AuthModule() {
     setIsLoggingIn(true);
     setLoginError(null);
     try {
-      const response = await api.auth.login(loginData);
+      const response = await auth.login(loginData);
 
       if (response.token && response.user?.company) {
         localStorage.setItem('_token', response.token);
