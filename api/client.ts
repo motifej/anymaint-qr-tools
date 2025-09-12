@@ -6,7 +6,6 @@
 // For dev purposes, ensure API base is set.
 if (!localStorage.getItem('_api_base')) {
     localStorage.setItem('_api_base', 'https://anymaint-backend-develop.anymaint.com');
-    // localStorage.setItem('_api_base', 'https://918402d5377d.ngrok-free.app');
 }
 
 // --- Error Handler ---
