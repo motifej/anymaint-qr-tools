@@ -2,9 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
 */
-import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useRef, useCallback } from 'react';
 import { AgGridReact } from 'ag-grid-react';
-import type { ColDef, GridOptions } from 'ag-grid-community';
+import type { ColDef, FirstDataRenderedEvent } from 'ag-grid-community';
 
 interface AgDataTableProps<T> {
   columnDefs: ColDef[];
@@ -24,18 +24,12 @@ export default function AgDataTable<T extends object>({ columnDefs, rowData, tab
     floatingFilter: true,
   }), []);
 
-  const gridOptions = useMemo<GridOptions<T>>(() => ({
-    ensureDomOrder: true,
-    rowSelection: 'multiple',
-    suppressDragLeaveHidesColumns: true,
-    animateRows: true,
-    onFirstDataRendered: () => {
-      const api = gridRef.current?.api;
-      if (!api) return;
-      const all = api.getColumnDefs()?.map(c => (c as any).colId);
-      if (all && all.length) api.autoSizeColumns(all);
+  const onFirstDataRendered = useCallback((params: FirstDataRenderedEvent) => {
+    const allColIds = params.api.getColumnDefs()?.map(c => (c as any).colId).filter(Boolean);
+    if (allColIds && allColIds.length > 0) {
+      params.api.autoSizeColumns(allColIds);
     }
-  }), []);
+  }, []);
 
   return (
     <div className="ag-theme-quartz" style={{ width: '100%', height: typeof height === 'number' ? `${height}px` : height }}>
@@ -44,7 +38,12 @@ export default function AgDataTable<T extends object>({ columnDefs, rowData, tab
         rowData={rowData}
         columnDefs={columnDefs}
         defaultColDef={defaultColDef}
-        gridOptions={gridOptions}
+        // Grid options passed as direct component props.
+        ensureDomOrder={true}
+        rowSelection="multiple"
+        suppressDragLeaveHidesColumns={true}
+        animateRows={true}
+        onFirstDataRendered={onFirstDataRendered}
       />
     </div>
   );

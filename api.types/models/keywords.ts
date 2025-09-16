@@ -1,7 +1,6 @@
 import mongoose, { Schema, model, Model, FlattenMaps, InferSchemaType } from "mongoose";
-import sequence from "mongoose-sequence";
 import { ApiWithIds } from "../common/to-api";
-const AutoIncrement = sequence(mongoose);
+const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 export interface IKeyword {
   toJSON(): () => FlattenMaps<unknown> | undefined;
