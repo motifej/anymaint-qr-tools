@@ -5,11 +5,11 @@
 import React, { useState, useEffect } from 'react';
 import api from './api';
 import { EventHistory, ParamsDisplay } from './components';
-import { EventAuditTrailData } from '../../api.types/models'
+import { EventAuditTrailData } from '../api.types/models'
 
 function App({ params: propParams }: { params?: any }) {
   const [params, setParams] = useState(null);
-  const [history, setHistory] = useState([] as EventAuditTrailData[]);
+  const [history, setHistory] = useState<EventAuditTrailData[]>([] as EventAuditTrailData[]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [error, setError] = useState(null);
 

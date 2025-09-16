@@ -8,6 +8,7 @@ export enum AZURE_BACKUP_TYPE {
 export enum BACKUP_TYPE {
   LOCAL = "LOCAL",
   AZURE = "AZURE",
+  REGULAR = "REGULAR",
 }
 
 export enum EVENT_STATUS {
@@ -18,6 +19,7 @@ export enum EVENT_STATUS {
 export enum CHECKLIST_TYPE {
   TOOL = "TOOL",
   EVENT = "EVENT",
+  CHECKLIST = "CHECKLIST",
 }
 
 export enum REPORT_FREQUENCY {
@@ -40,6 +42,10 @@ export enum MEASUREMENT_TYPE {
 export enum USL_KIND {
   ABSOLUTE = "ABSOLUTE",
   RELATIVE = "RELATIVE",
+  LESSER = "<",
+  LESSER_EQUAL = "<=",
+  GREATER = ">",
+  GREATER_EQUAL = ">=",
 }
 
 export enum SORT_BY {
@@ -94,6 +100,10 @@ export enum KPI {
   IDLE = "idle",
   MAINTENANCE = "maintenance",
   PARTS = "parts",
+  PM = "pm",
+  FM_LAST_MONTH = "fm_last_month",
+  PM_LAST_MONTH = "pm_last_month",
+  DOWN_TIME_HOURS = "down_time_hours",
 }
 
 export enum DASHBOARD_CHART {
@@ -101,6 +111,10 @@ export enum DASHBOARD_CHART {
   MTTR = "mttr",
   AVAILABILITY = "availability",
   DOWNTIME = "downtime",
+  PM = "pm",
+  FM = "fm",
+  SLA = "sla",
+  DOWN_TIME_HOURS = "down_time_hours",
 }
 
 export enum REPORT_CHART {
