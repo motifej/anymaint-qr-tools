@@ -20,7 +20,6 @@ export interface DeleteBulkBody { ids: string[]; }
 export type EventEndpointMap = {
   "GET /api/events/count": { method: "GET"; response: { count: number } };
   "GET /api/events/last-month-count": { method: "GET"; response: { count: number } };
-  "POST /api/events/push": { method: "POST"; response: { success: boolean } };
   "GET /api/events/events-count/:tool": { method: "GET"; params: EventToolParams; response: { events: number } };
   "GET /api/events/active-events": { method: "GET"; response: EventData[] };
   "GET /api/events/search/:search": { method: "GET"; params: { search: string }; response: EventData[] };
@@ -31,18 +30,4 @@ export type EventEndpointMap = {
   "GET /api/events/:id?": { method: "GET"; params?: EventIdParams; query?: EventsListQuery; response: EventData[] };
   "GET /api/events/get-history/:id": { method: "GET"; params: EventIdParams; response: EventAuditTrailData[] };
   "GET /api/events/get/:id": { method: "GET"; params: EventIdParams; response: EventData | null };
-  "POST /api/events": { method: "POST"; body: CreateEventBody; response: EventData };
-  "POST /api/events/api-call": { method: "POST"; body: CreateEventBody; response: EventData };
-  "PATCH /api/events/import-add-big-events": { method: "PATCH"; body: unknown; response: { success: boolean } };
-  "PATCH /api/events/import-big-events": { method: "PATCH"; body: unknown; response: { success: boolean } };
-  "PUT /api/events/:eventId": { method: "PUT"; params: { eventId: string }; body: UpdateEventBody; response: EventData };
-  "DELETE /api/events/:id/:eventId": { method: "DELETE"; params: EventIdWithToolParams; response: { success: boolean } };
-  "POST /api/events/global-search": { method: "POST"; body: { search: string }; response: EventData[] };
-  "POST /api/events/:id/upload": { method: "POST"; params: EventIdParams; body: unknown; response: { success: boolean; fileId?: string } };
-  "POST /api/events/send-email": { method: "POST"; body: { emailPersons: string[]; eventId: string; event: Record<string, string | number | boolean | string[]>; files?: string[] }; response: void };
-  "POST /api/events/search-problem-description": { method: "POST"; body: { q: string }; response: EventData[] };
-  "POST /api/events/update-bulk": { method: "POST"; body: UpdateBulkEventsBody; response: EventData[] };
-  "POST /api/events/update-multiple": { method: "POST"; body: UpdateMultipleEventsBody; response: EventData[] };
-  "POST /api/events/delete-bulk": { method: "POST"; body: DeleteBulkBody; response: EventData[] };
-  "POST /api/events/generate-pdf/:id": { method: "POST"; params: EventIdParams; response: { pdf: { base64: string; name: string } } };
 };

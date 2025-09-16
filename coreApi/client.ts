@@ -49,6 +49,7 @@ export const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
   const fullUrl =`${baseUrl}/api/${endpoint}`;
   const defaultHeaders: Record<string, string> = {
     'Content-Type': 'application/json',
+    'X-Anymaint-Vibe': '1',
     'X-Anymaint': '1',
   };
 

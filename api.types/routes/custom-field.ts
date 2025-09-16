@@ -27,8 +27,4 @@ export interface UpdateFieldsBody {
 
 export type CustomFieldEndpointMap = {
   "GET /api/custom-fields": { method: "GET"; query?: CustomFieldListQuery; response: CustomFieldData[] };
-  "POST /api/custom-fields": { method: "POST"; body: Partial<CustomFieldData>; response: CustomFieldData };
-  "POST /api/custom-fields/update-fields": { method: "POST"; body: UpdateFieldsBody; response: void };
-  "PUT /api/custom-fields/:table/:name": { method: "PUT"; params: { table: string; name: string }; body: Partial<CustomFieldData>; response: CustomFieldData };
-  "DELETE /api/custom-fields/:table/:name": { method: "DELETE"; params: { table: string; name: string }; response: void };
 };

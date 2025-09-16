@@ -1,6 +1,6 @@
-// @ts-nocheck
-import bcrypt from 'bcrypt-nodejs';
-import mongoose, { Schema, Model, InferSchemaType } from 'mongoose';
+import * as bcrypt from 'bcrypt-nodejs';
+// FIX: import model from mongoose
+import mongoose, { Schema, Model, InferSchemaType, CallbackError, model } from 'mongoose';
 import type { ApiWithIds } from "../common/to-api";
 import validator from 'validator';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
@@ -18,9 +18,9 @@ export const userSchema = new Schema(
       type: String,
       required: true,
       validate: {
-        validator: validator.isEmail,
+        // FIX: Wrap validator.isEmail in a function to satisfy Mongoose's validator signature type.
+        validator: (value: string) => validator.isEmail(value),
         message: 'Please provide a valid email address',
-        async: false,
       },
       trim: true,
     },
@@ -122,7 +122,7 @@ userSchema.pre('save', function save(next) {
   }
   bcrypt.genSalt(10, (err, salt) => {
     if (err) {
-      return next(err);
+      return next(err as CallbackError);
     }
     bcrypt.hash(
       user.get('password').trim(),
@@ -130,7 +130,7 @@ userSchema.pre('save', function save(next) {
       () => {},
       (err, hash) => {
         if (err) {
-          return next(err);
+          return next(err as CallbackError);
         }
         user.set('password', hash);
         next();
@@ -149,7 +149,7 @@ userSchema.plugin(AutoIncrement, {
  */
 userSchema.methods.comparePassword = function comparePassword(
   candidatePassword: string,
-  cb: (err: Error, res: any) => void,
+  cb: (err: Error, isMatch: boolean) => void,
 ) {
   bcrypt.compare(candidatePassword, this.password, (err, isMatch) => {
     cb(err, isMatch);

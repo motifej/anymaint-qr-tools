@@ -37,7 +37,8 @@ export const machineStatusesSchema = new Schema(
     toJSON: {
       virtuals: false,
       transform(doc, ret) {
-        delete ret.id;
+        // FIX: Cast ret to any to delete virtual id property.
+        delete (ret as any).id;
       },
     },
     toObject: { virtuals: true },
@@ -52,4 +53,3 @@ machineStatusesSchema.index({ id_num: 1 }, { unique: true });
 
 export const MachineStatus: Model<any> = model('MachineStatus', machineStatusesSchema, 'machineStatuses');
 export type MachineStatusData = ApiWithIds<InferSchemaType<typeof machineStatusesSchema>>;
-

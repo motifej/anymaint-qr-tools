@@ -13,9 +13,13 @@
     "@google/genai": "^0.7.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "crypto-js": "^4.2.0"
+    "crypto-js": "^4.2.0",
+    "ag-grid-community": "32.3.3",
+    "ag-grid-react": "32.3.3"
   },
   "devDependencies": {
+    "@types/bcrypt-nodejs": "^0.0.31",
+    "@types/crypto-js": "^4.2.2",
     "@types/node": "^22.14.0",
     "mongoose": "^6.13.0",
     "mongoose-sequence": "^5.3.1",

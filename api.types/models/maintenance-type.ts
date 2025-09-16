@@ -37,7 +37,8 @@ export const maintenanceTypeSchema = new Schema(
     toJSON: {
       virtuals: false,
       transform(doc, ret) {
-        delete ret.id;
+        // FIX: Cast ret to any to delete virtual id property.
+        delete (ret as any).id;
       },
     },
     toObject: { virtuals: true },
@@ -53,4 +54,3 @@ maintenanceTypeSchema.index({ id_num: 1 }, { unique: true });
 
 export const MaintenanceType: Model<any> = model('MaintenanceType', maintenanceTypeSchema);
 export type MaintenanceTypeData = ApiWithIds<InferSchemaType<typeof maintenanceTypeSchema>>;
-

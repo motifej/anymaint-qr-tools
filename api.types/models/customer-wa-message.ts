@@ -29,7 +29,8 @@ export const customerWaMessageSchema = new Schema(
     toJSON: {
       virtuals: false,
       transform(doc, ret) {
-        delete ret.id;
+        // FIX: Cast ret to any to delete virtual id property.
+        delete (ret as any).id;
       },
     },
     toObject: { virtuals: true },

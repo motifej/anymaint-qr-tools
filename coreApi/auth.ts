@@ -5,7 +5,7 @@
 import { apiFetch } from './client';
 import CryptoJS from 'crypto-js';
 
-const encrypt = (data: any, encryptionPhase): any => ({
+const encrypt = (data: any, encryptionPhase: string): any => ({
   ...data,
   password: data.password
     ? CryptoJS.AES.encrypt(
@@ -21,13 +21,13 @@ const encrypt = (data: any, encryptionPhase): any => ({
     : undefined,
 });
 
-const getPosition = () => new Promise((res, rej) => {
+const getPosition = () => new Promise<string | null>((res) => {
       navigator.geolocation.getCurrentPosition(function (pos) {
       res(pos.coords.latitude + "," + pos.coords.longitude);
-    }, () => null);
+    }, () => res(null));
 });
 
-export const login = async ({ username, password, remember }) => {
+export const login = async ({ username, password, remember }: { username: string, password: string, remember: boolean }) => {
   const ip = await fetch('https://api.ipify.org/?format=json')
     .then(res => res.json())
     .then(data => data.ip as string)

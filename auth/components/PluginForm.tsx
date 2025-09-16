@@ -18,8 +18,8 @@ function PluginForm({ onLaunch }) {
 
   return (
     <FormContainer title="Plugin Launcher" onSubmit={handleLaunch}>
-      <div className="form-group">
-        <label htmlFor="launchDate">Launch Date</label>
+      <div className="mb-3">
+        <label htmlFor="launchDate" className="form-label">Launch Date</label>
         <input
           type="text"
           id="launchDate"
@@ -27,10 +27,11 @@ function PluginForm({ onLaunch }) {
           value={displayDate}
           readOnly
           aria-label="Launch Date"
+          className="form-control"
         />
       </div>
-      <div className="form-group">
-        <label htmlFor="toolId">Tool ID</label>
+      <div className="mb-3">
+        <label htmlFor="toolId" className="form-label">Tool ID</label>
         <input
           type="text"
           id="toolId"
@@ -39,9 +40,10 @@ function PluginForm({ onLaunch }) {
           aria-label="Tool ID"
           value={toolId}
           onChange={(e) => setToolId(e.target.value)}
+          className="form-control"
         />
       </div>
-      <button type="submit" className="launch-button">
+      <button type="submit" className="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M14.43 5.92999L20.5 12L14.43 18.07" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M3.5 12H20.33" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>

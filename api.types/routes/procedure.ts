@@ -10,8 +10,4 @@ export type ProcedureEndpointMap = {
   "GET /api/procedures": { method: "GET"; response: ProcedureData[] };
   "GET /api/procedures/options": { method: "GET"; response: Pick<ProcedureData, "_id" | "name" | "id_num">[] };
   "GET /api/procedures/procedures-detail-list": { method: "GET"; response: ProcedureDetailItem[] };
-  "POST /api/procedures": { method: "POST"; body: Partial<ProcedureData>; response: ProcedureData };
-  "POST /api/procedures/copy-paste-procedure": { method: "POST"; body: { name: string; tasks: string; isPM?: boolean }; response: ProcedureData };
-  "PUT /api/procedures/:id": { method: "PUT"; params: { id: string }; body: Partial<ProcedureData>; response: ProcedureData };
-  "DELETE /api/procedures/:id": { method: "DELETE"; params: { id: string }; response: void };
 };

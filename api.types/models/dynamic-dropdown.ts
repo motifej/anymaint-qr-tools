@@ -1,7 +1,6 @@
 import mongoose, { Schema, model, Model, FlattenMaps, InferSchemaType } from 'mongoose';
-import sequence from 'mongoose-sequence';
 import { ApiWithIds } from '../common/to-api';
-const AutoIncrement = sequence(mongoose);
+const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export interface IDynamicDropdown {
   toJSON(): () => FlattenMaps<unknown> | undefined;
@@ -44,7 +43,7 @@ export const dynamicDropdownSchema = new Schema<IDynamicDropdown>(
   },
 );
 
-(dynamicDropdownSchema as unknown as Schema).plugin(AutoIncrement as unknown as Parameters<Schema['plugin']>[0], {
+dynamicDropdownSchema.plugin(AutoIncrement, {
   inc_field: 'id_num',
   id: 'dynamic_dropdown_seq',
 });

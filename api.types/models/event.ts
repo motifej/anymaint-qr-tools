@@ -1,6 +1,8 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from 'mongoose';
 import { EVENT_STATUS } from '../constants/enums/enums';
 import { ApiWithIds } from '../common/to-api';
+import { ToolData } from './tool';
+import { DepartmentData, FileData, MachineStatusData, MaintenanceTypeData, UserData } from '.';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 const eventParts = new Schema({
@@ -105,7 +107,8 @@ export const eventSchema = new Schema(
     toJSON: {
       virtuals: false,
       transform(doc, ret) {
-        delete ret.id;
+        // FIX: Cast ret to any to delete virtual id property.
+        delete (ret as any).id;
       },
     },
     toObject: { virtuals: true },
@@ -120,4 +123,15 @@ eventSchema.plugin(AutoIncrement, {
 eventSchema.index({ id_num: 1 }, { unique: true });
 
 export const Event: Model<any> = model('Event', eventSchema);
-export type EventData = ApiWithIds<InferSchemaType<typeof eventSchema>>;
+type NewType = UserData;
+
+export type EventData = ApiWithIds<InferSchemaType<typeof eventSchema>> & {
+  tool?: ToolData;
+  machineStatus?: MachineStatusData;
+  maintenanceType?: MaintenanceTypeData;
+  worker?: UserData;
+  responsiblePerson?: NewType;
+  responsibleDepartment?: DepartmentData;
+  department?: DepartmentData;
+  file?: FileData[];
+};

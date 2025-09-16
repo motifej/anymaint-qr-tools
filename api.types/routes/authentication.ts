@@ -51,17 +51,9 @@ export type AuthenticationEndpointMap = {
   "GET /api/check_username/:username": { method: "GET"; params: { username: string }; response: CheckFoundResponse };
   "POST /api/send-verification": { method: "POST"; body?: { id?: string }; response: { success: boolean } };
   "POST /api/send-verification/:id": { method: "POST"; params: { id: string }; body?: { email?: string }; response: { success: boolean } };
-  "POST /api/callback-whatsapp": { method: "POST"; body: { event: string; data: unknown }; response: { success?: boolean } | void };
   "GET /api/callback-whatsapp-close-pm/:id": { method: "GET"; params: { id: string }; response: void | string };
   "POST /api/verify-otp": { method: "POST"; body: { otp: string }; response: VerifyOtpResponse };
   "POST /api/resend-otp": { method: "POST"; body: { username: string; email?: string }; response: { success: boolean } };
-  "POST /api/add-transaction": { method: "POST"; body: { username: string; success: boolean; error?: string }; response: { success: boolean } };
-  "POST /api/add-click": { method: "POST"; body: { key: string }; response: { success: boolean } };
-  "POST /api/sync-task-procedure": { method: "POST"; body: { maintenanceId?: string } | { success: boolean }; response: { success: boolean } };
-  "POST /api/sync-company-auto-sign-out": { method: "POST"; body?: { companyId?: string }; response: { success: boolean } };
-  "POST /api/sync-deleted-tools-event": { method: "POST"; body?: { companyId?: string }; response: { success: boolean } };
-  "POST /api/sync-machine-status-translation-keys": { method: "POST"; body?: { companyId?: string }; response: { success: boolean } };
-  "POST /api/sync-measurement-results": { method: "POST"; body?: { companyId?: string }; response: { success: boolean } };
   "GET /api/sync-measurement-results-lcl-ucl": { method: "GET"; response: { success: boolean } };
   "GET /api/sync-tool-parts": { method: "GET"; response: { success: boolean } };
   "GET /api/sync-company-ai-maintenance-assistant": { method: "GET"; response: { success: boolean } };

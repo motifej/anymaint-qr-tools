@@ -4,17 +4,20 @@
 */
 import React, { useState, useEffect } from 'react';
 import api from './api';
-import { EventHistory, ParamsDisplay } from './components';
-import { EventAuditTrailData } from '../api.types/models'
+import { EventHistory, MainPage } from './pages';
+import { EventData } from '../api.types/models';
 
-function App({ params: propParams }: { params?: any }) {
-  const [params, setParams] = useState(null);
-  const [history, setHistory] = useState<EventAuditTrailData[]>([] as EventAuditTrailData[]);
+type Page = 'main' | 'eventHistory';
+
+function App({ params: propParams }: { params?: Record<string, string> }) {
+  const [params, setParams] = useState<Record<string, string> | null>(null);
+  const [history, setHistory] = useState<EventData[]>([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState<Page>('main');
 
   useEffect(() => {
-    let currentParams;
+    let currentParams: Record<string, string> | undefined | null;
     if (propParams) {
       // In dev mode, AuthModule provides params via props.
       currentParams = propParams;
@@ -22,7 +25,7 @@ function App({ params: propParams }: { params?: any }) {
     } else {
       // In production, parse params from the URL.
       const searchParams = new URLSearchParams(window.location.search);
-      const paramsObject = {};
+      const paramsObject: Record<string, string> = {};
       for (const [key, value] of searchParams.entries()) {
         paramsObject[key] = value;
       }
@@ -37,7 +40,7 @@ function App({ params: propParams }: { params?: any }) {
         try {
           const data = await api.eventHistory.getEventsHistory(currentParams.launchDate);
           setHistory(Array.isArray(data) ? data : []);
-        } catch (err) {
+        } catch (err: any) {
           setError(err.message);
         } finally {
           setLoadingHistory(false);
@@ -47,11 +50,34 @@ function App({ params: propParams }: { params?: any }) {
     }
   }, [propParams]);
 
+  const renderContent = () => {
+    switch (currentPage) {
+      case 'eventHistory':
+        return (
+          <>
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <h2 className="h4 mb-0">Event History</h2>
+              <button className="btn btn-sm btn-outline-secondary w-250" onClick={() => setCurrentPage('main')}>
+                &larr; Back to Dashboard
+              </button>
+            </div>
+            <EventHistory history={history} loading={loadingHistory} error={error} />
+          </>
+        );
+      case 'main':
+      default:
+        return <MainPage onNavigate={setCurrentPage} params={params} />;
+    }
+  };
+
+
   return (
-    <div className="display-container">
-      <ParamsDisplay params={params} />
-      <h2 className="history-title">Event History</h2>
-      <EventHistory history={history} loading={loadingHistory} error={error} />
+    <div className="container py-4">
+      <div className="card shadow-sm mx-auto">
+        <div className="card-body">
+          {renderContent()}
+        </div>
+      </div>
     </div>
   );
 }

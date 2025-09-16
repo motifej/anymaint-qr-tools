@@ -12,9 +12,9 @@ function AuthModule() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isCheckingSession, setIsCheckingSession] = useState(true);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
-  const [loginError, setLoginError] = useState(null);
+  const [loginError, setLoginError] = useState<string | null>(null);
   const [isLaunched, setIsLaunched] = useState(false);
-  const [queryParams, setQueryParams] = useState(null);
+  const [queryParams, setQueryParams] = useState<{ launchDate: string, toolId: string } | null>(null);
 
   useEffect(() => {
     // Check for token on initial load
@@ -25,7 +25,7 @@ function AuthModule() {
     setIsCheckingSession(false); // Finished checking for token
   }, []);
 
-  const handleLogin = async (loginData) => {
+  const handleLogin = async (loginData: { username: string, password: string, remember: boolean }) => {
     setIsLoggingIn(true);
     setLoginError(null);
     try {
@@ -47,7 +47,7 @@ function AuthModule() {
     }
   };
 
-  const handleLaunch = (params) => {
+  const handleLaunch = (params: { launchDate: string, toolId: string }) => {
     setQueryParams(params);
     setIsLaunched(true);
   };

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
 */
 import { apiFetch } from '../../coreApi/client';
-import { EventAuditTrailData } from '../../api.types/models'
+import { EventData } from '../../api.types/models'
 
 /**
  * Fetches the event history.
@@ -17,5 +17,5 @@ export const getEventsHistory = (startDate: string) => {
     isPm: 'false',
     lastFetched: 'null',
   });
-  return apiFetch(`events/history?${params.toString()}`) as Promise<EventAuditTrailData[]>;
+  return apiFetch(`events/history?${params.toString()}`) as Promise<EventData[]>;
 };
