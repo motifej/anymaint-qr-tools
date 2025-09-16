@@ -24,10 +24,10 @@ export type EventEndpointMap = {
   "GET /api/events/active-events": { method: "GET"; response: EventData[] };
   "GET /api/events/search/:search": { method: "GET"; params: { search: string }; response: EventData[] };
   "GET /api/events/audit-trail/:id": { method: "GET"; params: EventIdParams; response: EventAuditTrailData[] };
-  "GET /api/events/history/:id?": { method: "GET"; params?: EventIdParams; query?: EventsHistoryQuery; response: EventAuditTrailData[] };
-  "GET /api/events/events-history": { method: "GET"; query?: EventsHistoryQuery; response: EventAuditTrailData[] };
-  "GET /api/events/events-history-for-calendar": { method: "GET"; query?: EventsHistoryQuery; response: EventAuditTrailData[] };
+  "GET /api/events/history/:id?": { method: "GET"; params?: EventIdParams; query?: EventsHistoryQuery; response: EventData[] };
+  "GET /api/events/events-history": { method: "GET"; query?: EventsHistoryQuery; response: EventData[] };
+  "GET /api/events/events-history-for-calendar": { method: "GET"; query?: EventsHistoryQuery; response: EventData[] };
   "GET /api/events/:id?": { method: "GET"; params?: EventIdParams; query?: EventsListQuery; response: EventData[] };
-  "GET /api/events/get-history/:id": { method: "GET"; params: EventIdParams; response: EventAuditTrailData[] };
+  "GET /api/events/get-history/:id": { method: "GET"; params: EventIdParams; response: EventData[] };
   "GET /api/events/get/:id": { method: "GET"; params: EventIdParams; response: EventData | null };
 };

@@ -5,13 +5,19 @@
 import React, { useState } from 'react';
 import FormContainer from './FormContainer';
 
-function LoginForm({ onLogin, loading, error }) {
+interface LoginFormProps {
+  onLogin: (loginData: { username: string; password: string; remember: boolean }) => void;
+  loading: boolean;
+  error: string | null;
+}
+
+function LoginForm({ onLogin, loading, error }: LoginFormProps) {
     const [username, setUsername] = useState('timofey');
     const [password, setPassword] = useState('TraTra12!');
     const [remember, setRemember] = useState(true);
     const [showPassword, setShowPassword] = useState(false);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         onLogin({ username, password, remember });
     }

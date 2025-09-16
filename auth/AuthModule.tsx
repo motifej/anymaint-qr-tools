@@ -14,7 +14,7 @@ function AuthModule() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
   const [isLaunched, setIsLaunched] = useState(false);
-  const [queryParams, setQueryParams] = useState<{ launchDate: string, toolId: string } | null>(null);
+  const [queryParams, setQueryParams] = useState<Record<string, string> | null>(null);
 
   useEffect(() => {
     // Check for token on initial load
@@ -47,8 +47,14 @@ function AuthModule() {
     }
   };
 
-  const handleLaunch = (params: { launchDate: string, toolId: string }) => {
-    setQueryParams(params);
+  const handleLaunch = (params: { [key: string]: string | boolean }) => {
+    const queryParams: Record<string, string> = {};
+    for (const key in params) {
+        if (Object.prototype.hasOwnProperty.call(params, key)) {
+            queryParams[key] = String(params[key]);
+        }
+    }
+    setQueryParams(queryParams);
     setIsLaunched(true);
   };
 

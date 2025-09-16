@@ -10,9 +10,6 @@ import './index.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
-// This logic will render the full app with login flow in development,
-// and only the plugin display page in a production environment.
-// Fix: Cast `import.meta` to `any` to resolve TypeScript error about missing `env` property.
 if ((import.meta as any)?.env?.PROD) {
   root.render(<App />);
 } else {

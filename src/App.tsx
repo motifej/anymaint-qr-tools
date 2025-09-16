@@ -33,12 +33,12 @@ function App({ params: propParams }: { params?: Record<string, string> }) {
       setParams(paramsObject);
     }
 
-    if (currentParams?.launchDate) {
+    if (currentParams?.launchdate) {
       const fetchHistory = async () => {
         setLoadingHistory(true);
         setError(null);
         try {
-          const data = await api.eventHistory.getEventsHistory(currentParams.launchDate);
+          const data = await api.eventHistory.getEventsHistory(currentParams.launchdate);
           setHistory(Array.isArray(data) ? data : []);
         } catch (err: any) {
           setError(err.message);
