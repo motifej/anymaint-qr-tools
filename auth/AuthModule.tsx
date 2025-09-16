@@ -13,7 +13,6 @@ function AuthModule() {
   const [isCheckingSession, setIsCheckingSession] = useState(true);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [loginError, setLoginError] = useState(null);
-  const [pluginName, setPluginName] = useState(null);
   const [isLaunched, setIsLaunched] = useState(false);
   const [queryParams, setQueryParams] = useState(null);
 
@@ -25,16 +24,6 @@ function AuthModule() {
     }
     setIsCheckingSession(false); // Finished checking for token
   }, []);
-
-  useEffect(() => {
-    if (isLoggedIn) {
-      // Fetch metadata only if logged in
-      fetch('/metadata.json')
-        .then(res => res.json())
-        .then(data => setPluginName(data.name))
-        .catch(err => console.error("Failed to fetch metadata:", err));
-    }
-  }, [isLoggedIn]);
 
   const handleLogin = async (loginData) => {
     setIsLoggingIn(true);
@@ -70,18 +59,13 @@ function AuthModule() {
   if (!isLoggedIn) {
       return <LoginForm onLogin={handleLogin} loading={isLoggingIn} error={loginError} />;
   }
-  
-  // If logged in:
-  if (pluginName === null) {
-      return <div className="loading-container">Loading Plugin...</div>; // Still fetching metadata
-  }
 
   if (isLaunched) {
       return <App params={queryParams} />;
   }
 
   // Default page after login
-  return <PluginForm pluginName={pluginName} onLaunch={handleLaunch} />;
+  return <PluginForm onLaunch={handleLaunch} />;
 }
 
 export default AuthModule;

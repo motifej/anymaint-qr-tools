@@ -8,6 +8,11 @@ if (!localStorage.getItem('_api_base')) {
     localStorage.setItem('_api_base', 'https://anymaint-backend-develop.anymaint.com');
 }
 
+// For dev purposes, ensure encryption phase is set.
+if (!localStorage.getItem('_encryption_phase')) {
+    localStorage.setItem('_encryption_phase', 'my-encryption-key');
+}
+
 // --- Error Handler ---
 const handleApiError = async (response: Response, endpoint: string) => {
   // Don't auto-logout on 401 from login, as it's an expected "invalid credentials" error

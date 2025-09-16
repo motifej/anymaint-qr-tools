@@ -5,7 +5,7 @@
 import React, { useState } from 'react';
 import FormContainer from './FormContainer';
 
-function PluginForm({ pluginName, onLaunch }) {
+function PluginForm({ onLaunch }) {
   const [toolId, setToolId] = useState('');
   const today = new Date();
   const displayDate = today.toLocaleDateString('en-GB'); // dd/mm/yyyy for display
@@ -18,17 +18,6 @@ function PluginForm({ pluginName, onLaunch }) {
 
   return (
     <FormContainer title="Plugin Launcher" onSubmit={handleLaunch}>
-      <div className="form-group">
-        <label htmlFor="pluginName">Plugin Name</label>
-        <input
-          type="text"
-          id="pluginName"
-          name="pluginName"
-          aria-label="Plugin Name"
-          value={pluginName}
-          readOnly
-        />
-      </div>
       <div className="form-group">
         <label htmlFor="launchDate">Launch Date</label>
         <input

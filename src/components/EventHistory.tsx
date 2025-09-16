@@ -3,18 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
 */
 import React from 'react';
-
-interface Event {
-  _id: string;
-  tool?: { name?: string };
-  status?: string;
-  worker?: { username?: string };
-  start: string;
-  finish?: string;
-}
+import { EventAuditTrailData } from '../../api.types/models'
 
 interface EventHistoryProps {
-  history: Event[];
+  history: EventAuditTrailData[];
   loading: boolean;
   error: string | null;
 }
