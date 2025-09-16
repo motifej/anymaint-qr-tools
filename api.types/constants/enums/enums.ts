@@ -26,6 +26,8 @@ export enum REPORT_FREQUENCY {
   DAILY = "DAILY",
   WEEKLY = "WEEKLY",
   MONTHLY = "MONTHLY",
+  QUARTERLY = "QUARTERLY",
+  YEARLY = "YEARLY",
 }
 
 export enum MEASUREMENT_STATUS {
@@ -83,16 +85,19 @@ export enum FORMULA_MEASUREMENT_TYPE {
 export enum WEEK_PERIOD {
   LAST_WEEK = "last-week",
   THIS_WEEK = "this-week",
+  PREVIOUS_WEEK = "previous-week",
 }
 
 export enum MONTH_PERIOD {
   LAST_MONTH = "last-month",
   THIS_MONTH = "this-month",
+  PREVIOUS_MONTH = "previous-month",
 }
 
 export enum YEAR_PERIOD {
   LAST_YEAR = "last-year",
   THIS_YEAR = "this-year",
+  PREVIOUS_YEAR = "previous-year",
 }
 
 export enum KPI {
@@ -111,6 +116,7 @@ export enum DASHBOARD_CHART {
   MTTR = "mttr",
   AVAILABILITY = "availability",
   DOWNTIME = "downtime",
+  DOWN_TIME = "downtime",
   PM = "pm",
   FM = "fm",
   SLA = "sla",
@@ -122,6 +128,7 @@ export enum REPORT_CHART {
   PLANNED_VS_ACTUAL_PM = "plannedVsActualPm",
   FAILURES_EACH_MONTH = "failuresEachMonth",
   EVENTS_BY_TYPE = "eventsByType",
+  PM_FM_WORK_HOURS = "pmFmWorkHours",
 }
 
 export enum AUTO_COMPLETE_TOOl {
