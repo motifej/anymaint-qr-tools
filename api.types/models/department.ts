@@ -1,5 +1,6 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 export const departmentSchema = new Schema(
@@ -46,4 +47,6 @@ departmentSchema.index({ company: 1, name: 1 }, { unique: true });
 departmentSchema.index({ id_num: 1 }, { unique: true });
 
 export const Department: Model<any> = model("Department", departmentSchema);
-export type DepartmentData = ApiWithIds<InferSchemaType<typeof departmentSchema>>;
+export type DepartmentData = ApiWithIds<InferSchemaType<typeof departmentSchema>> & {
+  company: CompanyData;
+};

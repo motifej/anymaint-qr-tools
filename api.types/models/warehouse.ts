@@ -1,5 +1,7 @@
 import mongoose, { Schema, Model, InferSchemaType, model } from "mongoose";
 import type { ApiWithIds } from "../common/to-api";
+import { ToolData } from "./tool";
+import { CompanyData } from "./company";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 export const warehouseSchema = new Schema(
@@ -36,5 +38,8 @@ warehouseSchema.plugin(AutoIncrement, {
 });
 warehouseSchema.index({ id_num: 1 }, { unique: true });
 
-export type WarehouseData = ApiWithIds<InferSchemaType<typeof warehouseSchema>>;
+export type WarehouseData = ApiWithIds<InferSchemaType<typeof warehouseSchema>> & {
+    company: CompanyData;
+    tool: ToolData;
+};;
 export const Warehouse: Model<any> = model("Warehouse", warehouseSchema);

@@ -1,6 +1,11 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from 'mongoose';
 import uniqueValidator from 'mongoose-unique-validator';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { ToolData } from './tool';
+import { MaintenanceTypeData } from './maintenance-type';
+import { UserData } from './user';
+import { DepartmentData } from './department';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export const maintenanceSchema = new Schema(
@@ -88,4 +93,10 @@ maintenanceSchema.plugin(AutoIncrement, {
 maintenanceSchema.index({ id_num: 1 }, { unique: true });
 
 export const Maintenance: Model<any> = model('Maintenance', maintenanceSchema);
-export type MaintenanceData = ApiWithIds<InferSchemaType<typeof maintenanceSchema>>;
+export type MaintenanceData = ApiWithIds<InferSchemaType<typeof maintenanceSchema>>  & {
+  company: CompanyData;
+  tool: ToolData;
+  type: MaintenanceTypeData;
+  worker: UserData;
+  workerDepartment: DepartmentData;
+};

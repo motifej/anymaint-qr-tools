@@ -1,5 +1,8 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
+import { UserData } from "./user";
+import { MenuData } from "./menu";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 export const reportSchema = new Schema(
@@ -38,4 +41,8 @@ reportSchema.index({ id_num: 1 }, { unique: true });
 reportSchema.index({ company: 1, name: 1 }, { unique: true });
 
 export const Report: Model<any> = model("Report", reportSchema);
-export type ReportData = ApiWithIds<InferSchemaType<typeof reportSchema>>;
+export type ReportData = ApiWithIds<InferSchemaType<typeof reportSchema>> & {
+  company: CompanyData;
+  createdBy: UserData;
+  menu: MenuData;
+};

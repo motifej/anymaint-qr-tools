@@ -1,5 +1,6 @@
 import mongoose, { Schema, model, Model, FlattenMaps, InferSchemaType } from 'mongoose';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export interface IDynamicDropdown {
@@ -51,4 +52,6 @@ dynamicDropdownSchema.plugin(AutoIncrement, {
 dynamicDropdownSchema.index({ id_num: 1 }, { unique: true });
 
 export const DynamicDropdown: Model<IDynamicDropdown> = model<IDynamicDropdown>('DynamicDropdown', dynamicDropdownSchema, 'dynamicDropdowns');
-export type DynamicDropdownData = ApiWithIds<InferSchemaType<typeof dynamicDropdownSchema>>;
+export type DynamicDropdownData = ApiWithIds<InferSchemaType<typeof dynamicDropdownSchema>> & {
+  company: CompanyData;
+};

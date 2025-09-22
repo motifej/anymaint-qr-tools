@@ -1,6 +1,6 @@
 import { type Model, Schema, InferSchemaType, model } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
-import { Company } from './company';
+import { Company, CompanyData } from './company';
 
 export enum IEventPdfType {
   FM = 'fm',
@@ -52,5 +52,7 @@ export const eventPdfFieldSchema = new Schema<IEventPdfField>(
   },
 );
 
-export type EventPdfFieldData = ApiWithIds<InferSchemaType<typeof eventPdfFieldSchema>>;
+export type EventPdfFieldData = ApiWithIds<InferSchemaType<typeof eventPdfFieldSchema>> & {
+  company: CompanyData;
+};
 export const EventPdfField = model<IEventPdfField, EventPdfFieldModel>('EventPdfField', eventPdfFieldSchema);

@@ -1,5 +1,10 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
+import { ToolData } from "./tool";
+import { MaintenanceData } from "./maintenance";
+import { EventData } from "./event";
+import { UserData } from "./user";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 export const pmCalenderSchema = new Schema(
@@ -46,4 +51,11 @@ export const PmCalender: Model<any> = model(
   "pmCalenders"
 );
 
-export type PmCalenderData = ApiWithIds<InferSchemaType<typeof pmCalenderSchema>>;
+export type PmCalenderData = ApiWithIds<InferSchemaType<typeof pmCalenderSchema>> & {
+  company: CompanyData;
+  tool: ToolData;
+  maintenance: MaintenanceData;
+  event: EventData;
+  tempEvent: EventData;
+  worker: UserData;
+};

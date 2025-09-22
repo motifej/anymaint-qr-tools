@@ -1,9 +1,12 @@
 import mongoose, { Schema, model, Model, PopulatedDoc, FlattenMaps, InferSchemaType } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
-import { IMeasurement, IMeasurementFormula, formulaSchema } from './measurement';
+import { IMeasurement, IMeasurementFormula, MeasurementData, formulaSchema } from './measurement';
 import { MEASUREMENT_STATUS, MEASUREMENT_TYPE } from '../constants/enums/enums';
 import { IPart } from './part';
 import { IUnit } from './unit';
+import { CompanyData } from './company';
+import { ToolData } from './tool';
+import { UserData } from './user';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export interface IMeasurementResult {
@@ -172,5 +175,10 @@ measurementResultSchema.plugin(AutoIncrement, {
 
 measurementResultSchema.index({ id_num: 1 }, { unique: true });
 
-export type MeasurementResultData = ApiWithIds<InferSchemaType<typeof measurementResultSchema>>;
+export type MeasurementResultData = ApiWithIds<InferSchemaType<typeof measurementResultSchema>>  & {
+  company: CompanyData;
+  tool: ToolData;
+  measurement: MeasurementData;
+  user: UserData;
+};
 export const MeasurementResult = model<IMeasurementResult, MeasurementResultModel>('MeasurementResult', measurementResultSchema);

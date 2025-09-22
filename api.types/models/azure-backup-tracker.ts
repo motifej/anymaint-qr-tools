@@ -1,6 +1,7 @@
 import mongoose, { Schema, InferSchemaType, Model, FlattenMaps, model } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
 import { AZURE_BACKUP_TYPE } from '../constants/enums/enums';
+import { CompanyData } from './company';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export interface IAzureBackupTracker {
@@ -64,7 +65,9 @@ azureBackupTrackerSchema.plugin(AutoIncrement, {
 
 azureBackupTrackerSchema.index({ id_num: 1 }, { unique: true });
 
-export type AzureBackupTrackerData = ApiWithIds<InferSchemaType<typeof azureBackupTrackerSchema>>;
+export type AzureBackupTrackerData = ApiWithIds<InferSchemaType<typeof azureBackupTrackerSchema>>& {
+  company: CompanyData;
+};
 export const AzureBackupTracker = model<IAzureBackupTracker, AzureBackupTrackerModel>(
   'AzureBackupTracker',
   azureBackupTrackerSchema,

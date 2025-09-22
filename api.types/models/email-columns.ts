@@ -1,5 +1,7 @@
 import { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { FileData } from "./file";
+import { CompanyData } from "./company";
 
 const customFields = new Schema({
   events: [{
@@ -102,4 +104,7 @@ export const EmailColumn: Model<any> = model(
   emailColumnsSchema
 );
 
-export type EmailColumnData = ApiWithIds<InferSchemaType<typeof emailColumnsSchema>>;
+export type EmailColumnData = ApiWithIds<InferSchemaType<typeof emailColumnsSchema>> & {
+  company: CompanyData;
+  logo: FileData;
+};

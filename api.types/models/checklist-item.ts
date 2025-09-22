@@ -1,6 +1,8 @@
 import mongoose, { Schema, InferSchemaType, Model, model } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
 import { CHECKLIST_TYPE } from '../constants/enums/enums';
+import { CompanyData } from './company';
+import { ToolData } from './tool';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export const checklistItemSchema = new Schema(
@@ -62,5 +64,9 @@ checklistItemSchema.plugin(AutoIncrement, {
 
 checklistItemSchema.index({ id_num: 1 }, { unique: true });
 
-export type ChecklistItemData = ApiWithIds<InferSchemaType<typeof checklistItemSchema>>;
+export type ChecklistItemData = ApiWithIds<InferSchemaType<typeof checklistItemSchema>> & {
+  company: CompanyData;
+  tool: ToolData;
+  group: ToolData;
+};
 export const ChecklistItem: Model<any> = model('ChecklistItem', checklistItemSchema);

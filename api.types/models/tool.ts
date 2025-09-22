@@ -1,5 +1,9 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { PartData } from './part';
+import { SiteData } from './site';
+import { UserData } from './user';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 const toolParts = new Schema({
@@ -147,5 +151,12 @@ toolSchema.plugin(AutoIncrement, {
 });
 toolSchema.index({ id_num: 1 }, { unique: true });
 
-export type ToolData = ApiWithIds<InferSchemaType<typeof toolSchema>>;
+export type ToolData = ApiWithIds<InferSchemaType<typeof toolSchema>> & {
+  company: CompanyData;
+  group: ToolData;
+  tool: ToolData;
+  inventoryParts: [PartData];
+  site: SiteData;
+  updatedBy: UserData;
+};
 export const Tool: Model<any> = model('Tool', toolSchema);

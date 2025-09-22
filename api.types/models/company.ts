@@ -11,6 +11,10 @@ import {
   AUTO_COMPLETE_TOOl,
   REPORT_FREQUENCY,
 } from '../constants/enums/enums';
+import { FileData } from './file';
+import { ToolData } from './tool';
+import { UserData } from './user';
+import { MachineStatusData } from './machine-status';
 
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
@@ -632,5 +636,15 @@ companySchema.plugin(AutoIncrement, {
 });
 companySchema.index({ id_num: 1 }, { unique: true });
 
-export type CompanyData = ApiWithIds<InferSchemaType<typeof companySchema>>;
+export type CompanyData = ApiWithIds<InferSchemaType<typeof companySchema>> & {
+  image: FileData;
+  eula: FileData;
+  pptxTemplate: FileData;
+  pptxTemplateObject: FileData;
+  wpDefaultTool: ToolData;
+  wpDefaultUser: UserData;
+  defaultMachineStatus: MachineStatusData;
+  defaultApiUser: UserData;
+  updtedBy: UserData;
+};
 export const Company: Model<any> = model('Company', companySchema);

@@ -1,5 +1,7 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
+import { UserData } from "./user";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 const TYPE = ["pm", "inventory", "dashboard", "report-summary", "backup", "ppt", "scheduled-report"];
@@ -40,4 +42,7 @@ export const UserCronTracker: Model<any> = model(
   "userCronTracker"
 );
 
-export type UserCronTrackerData = ApiWithIds<InferSchemaType<typeof userCronTrackerSchema>>;
+export type UserCronTrackerData = ApiWithIds<InferSchemaType<typeof userCronTrackerSchema>> & {
+    company: CompanyData;
+    user: UserData;
+};

@@ -43,3 +43,7 @@ body {
   font-size: 1.25rem; /* Соответствует размеру h5 из Bootstrap */
   font-weight: 500;
 }
+
+.main-content-wrapper {
+  padding-top: 2rem;
+}

@@ -1,5 +1,7 @@
 import mongoose, { Schema, model, Model, FlattenMaps, InferSchemaType } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { UserData } from './user';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export interface IUserEmail {
@@ -51,5 +53,8 @@ userEmailSchema.plugin(AutoIncrement, {
 
 userEmailSchema.index({ id_num: 1 }, { unique: true });
 
-export type UserEmailData = ApiWithIds<InferSchemaType<typeof userEmailSchema>>;
+export type UserEmailData = ApiWithIds<InferSchemaType<typeof userEmailSchema>> & {
+    company: CompanyData;
+    user: UserData;
+};
 export const UserEmail = model<IUserEmail, UserEmailModel>('UserEmail', userEmailSchema);

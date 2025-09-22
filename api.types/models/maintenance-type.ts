@@ -1,5 +1,6 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from 'mongoose';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export const maintenanceTypeSchema = new Schema(
@@ -53,4 +54,6 @@ maintenanceTypeSchema.plugin(AutoIncrement, {
 maintenanceTypeSchema.index({ id_num: 1 }, { unique: true });
 
 export const MaintenanceType: Model<any> = model('MaintenanceType', maintenanceTypeSchema);
-export type MaintenanceTypeData = ApiWithIds<InferSchemaType<typeof maintenanceTypeSchema>>;
+export type MaintenanceTypeData = ApiWithIds<InferSchemaType<typeof maintenanceTypeSchema>> & {
+  company: CompanyData;
+};

@@ -1,5 +1,7 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from 'mongoose';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { UserData } from './user';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export const fileSchema = new Schema(
@@ -47,4 +49,7 @@ fileSchema.plugin(AutoIncrement, {
 fileSchema.index({ id_num: 1 }, { unique: true });
 
 export const File: Model<any> = model('File', fileSchema);
-export type FileData = ApiWithIds<InferSchemaType<typeof fileSchema>>;
+export type FileData = ApiWithIds<InferSchemaType<typeof fileSchema>> & {
+  company: CompanyData;
+  worker: UserData;
+};

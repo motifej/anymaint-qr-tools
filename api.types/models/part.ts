@@ -1,6 +1,10 @@
 import mongoose, { Schema, model, Model, PopulatedDoc, Document, FlattenMaps } from 'mongoose';
 import type { InferSchemaType } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { UnitData } from './unit';
+import { WarehouseData } from './warehouse';
+import { UserData } from './user';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export interface IPart {
@@ -99,5 +103,10 @@ partSchema.virtual('oldStockQuantity').get(function () {
   return (this.stockQuantity || 0) - (this.changeStockQuantity || 0);
 });
 
-export type PartData = ApiWithIds<InferSchemaType<typeof partSchema>>;
+export type PartData = ApiWithIds<InferSchemaType<typeof partSchema>>  & {
+  company: CompanyData;
+  unit: UnitData;
+  warehouse: WarehouseData;
+  updatedBy: UserData;
+};
 export const Part = model<IPart, PartModel>('Part', partSchema);

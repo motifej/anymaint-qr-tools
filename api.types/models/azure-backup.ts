@@ -1,6 +1,7 @@
 import mongoose, { Schema, InferSchemaType, Model, PopulatedDoc, FlattenMaps, model } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
 import { ICompany } from '../interfaces/company';
+import { CompanyData } from './company';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export interface IAzureBackup {
@@ -57,5 +58,7 @@ azureBackupSchema.plugin(AutoIncrement, {
 
 azureBackupSchema.index({ id_num: 1 }, { unique: true });
 
-export type AzureBackupData = ApiWithIds<InferSchemaType<typeof azureBackupSchema>>;
+export type AzureBackupData = ApiWithIds<InferSchemaType<typeof azureBackupSchema>> & {
+  company: CompanyData;
+};
 export const AzureBackup = model<IAzureBackup, AzureBackupModel>('AzureBackup', azureBackupSchema);

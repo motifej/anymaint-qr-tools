@@ -1,5 +1,6 @@
 import { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
 
 export const fineTuneSchema = new Schema(
   {
@@ -25,4 +26,6 @@ export const fineTuneSchema = new Schema(
 fineTuneSchema.index({ fileId: 1 }, { unique: true });
 
 export const FineTune: Model<any> = model("FineTune", fineTuneSchema);
-export type FineTuneData = ApiWithIds<InferSchemaType<typeof fineTuneSchema>>;
+export type FineTuneData = ApiWithIds<InferSchemaType<typeof fineTuneSchema>> & {
+  company: CompanyData;
+};

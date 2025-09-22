@@ -1,5 +1,6 @@
 import { Schema, model, Model, InferSchemaType } from 'mongoose';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
 
 export const settingSchema = new Schema(
   {
@@ -18,4 +19,6 @@ export const settingSchema = new Schema(
 );
 
 export const Setting: Model<any> = model('Setting', settingSchema);
-export type SettingData = ApiWithIds<InferSchemaType<typeof settingSchema>>;
+export type SettingData = ApiWithIds<InferSchemaType<typeof settingSchema>> & {
+  company: CompanyData;
+};

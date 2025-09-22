@@ -1,5 +1,6 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 export const reportSummarySchema = new Schema(
@@ -54,4 +55,6 @@ export const ReportSummary: Model<any> = model(
   reportSummarySchema,
 );
 
-export type ReportSummaryData = ApiWithIds<InferSchemaType<typeof reportSummarySchema>>;
+export type ReportSummaryData = ApiWithIds<InferSchemaType<typeof reportSummarySchema>> & {
+  company: CompanyData;
+};

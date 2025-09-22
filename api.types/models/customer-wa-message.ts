@@ -1,5 +1,9 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { UserData } from "./user";
+import { CustomerData } from "./customer";
+import { CompanyData } from "./company";
+import { FileData } from "./file";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 export const customerWaMessageSchema = new Schema(
@@ -45,7 +49,12 @@ customerWaMessageSchema.plugin(AutoIncrement, {
 customerWaMessageSchema.index({ id_num: 1 }, { unique: true });
 customerWaMessageSchema.index({ waNumber: 1 });
 
-export type CustomerWaMessageData = ApiWithIds<InferSchemaType<typeof customerWaMessageSchema>>;
+export type CustomerWaMessageData = ApiWithIds<InferSchemaType<typeof customerWaMessageSchema>> & {
+  user: UserData;
+  customer: CustomerData;
+  company: CompanyData;
+  file: FileData;
+};
 export const CustomerWaMessage: Model<any> = model(
   "CustomerWaMessage",
   customerWaMessageSchema

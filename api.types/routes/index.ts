@@ -42,7 +42,6 @@ export * as WhatsAppNumberApi from "./whatsapp-number";
 export * as WhatsAppSpamNumberApi from "./whatsapp-spam-number";
 export * as AuthenticationApi from "./authentication";
 export * as GeneralLogsApi from "./general-logs";
-export * as MaintenanceIntegrationApi from "./maintenance-api";
 export * as MeasurementResultLogApi from "./measurement-result-log";
 export * as SamlApi from "./saml";
 export * as SignatureAuditTrailApi from "./signature-audit-trail";

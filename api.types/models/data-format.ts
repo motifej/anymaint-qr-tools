@@ -1,5 +1,7 @@
 import mongoose, { Schema, FlattenMaps, InferSchemaType, Model, model } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { UserData } from './user';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export interface IDataFormat {
@@ -47,5 +49,8 @@ dataFormatSchema.plugin(AutoIncrement, {
 
 dataFormatSchema.index({ id_num: 1 }, { unique: true });
 
-export type DataFormatData = ApiWithIds<InferSchemaType<typeof dataFormatSchema>>;
+export type DataFormatData = ApiWithIds<InferSchemaType<typeof dataFormatSchema>>  & {
+  company: CompanyData;
+  updatedBy: UserData;
+};
 export const DataFormat = model<IDataFormat, DataFormatModel>('DataFormat', dataFormatSchema);

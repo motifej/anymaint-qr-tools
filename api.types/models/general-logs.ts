@@ -1,5 +1,11 @@
 import { Schema, model, Model, InferSchemaType } from 'mongoose';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { UserData } from './user';
+import { MaintenanceData } from './maintenance';
+import { ToolData } from './tool';
+import { MeasurementData } from './measurement';
+import { FileData } from './file';
 
 export const generalLogs = new Schema(
   {
@@ -41,4 +47,12 @@ export const generalLogs = new Schema(
 
 export const generalLogsSchema = generalLogs;
 export const GeneralLogs: Model<any> = model('GeneralLogs', generalLogsSchema, 'generalLogs');
-export type GeneralLogsData = ApiWithIds<InferSchemaType<typeof generalLogsSchema>>;
+export type GeneralLogsData = ApiWithIds<InferSchemaType<typeof generalLogsSchema>> & {
+  company: CompanyData;
+  user: UserData;
+  maintenance: MaintenanceData;
+  tool: ToolData;
+  measurement: MeasurementData;
+  oldFile: FileData;
+  file: FileData;
+};

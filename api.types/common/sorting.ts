@@ -4,4 +4,3 @@ export interface SortingQuery {
   sortBy?: string;
   order?: SortOrder;
 }
-

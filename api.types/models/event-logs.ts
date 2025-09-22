@@ -1,6 +1,18 @@
 import { Schema, model, Model, InferSchemaType } from "mongoose";
 import { EVENT_STATUS } from "../constants/enums/enums";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
+import { ToolData } from "./tool";
+import { EventData } from "./event";
+import { MachineStatusData } from "./machine-status";
+import { MaintenanceTypeData } from "./maintenance-type";
+import { UserData } from "./user";
+import { DepartmentData } from "./department";
+import { FileData } from "./file";
+import { MaintenanceData } from "./maintenance";
+import { ProcedureData } from "./procedure";
+import { PartData } from "./part";
+import { ChecklistItemData } from "./checklist-item";
 
 const eventParts = new Schema({
   part: { type: "ObjectId", ref: "Part" },
@@ -111,4 +123,38 @@ export const EventLogs: Model<any> = model(
   "eventLogs"
 );
 
-export type EventLogsData = ApiWithIds<InferSchemaType<typeof eventLogsSchema>>;
+export type EventLogsData = ApiWithIds<InferSchemaType<typeof eventLogsSchema>> & {
+  company?: CompanyData;
+  tool?: ToolData;
+  event?: EventData;
+  currentData?: {
+    company?: CompanyData;
+    tool?: ToolData;
+    machineStatus?: MachineStatusData;
+    maintenanceType?: MaintenanceTypeData;
+    worker?: UserData;
+    responsiblePerson?: UserData;
+    responsibleDepartment?: DepartmentData;
+    file?: FileData[];
+    maintenance?: MaintenanceData;
+    oldMaintenance?: MaintenanceData;
+    department?: DepartmentData;
+    createdBy?: UserData;
+    updatedBy?: UserData;
+    firstChangedBy?: UserData;
+    signaturePerson?: UserData;
+    firstSignaturePerson?: UserData;
+    secondSignaturePerson?: UserData;
+    taskProcedure?: ProcedureData;
+    qaApproval?: UserData;
+    parts?: Array<{
+      part?: PartData;
+      quantity?: number;
+    }>;
+    checklistItems?: Array<{
+      checklistItem?: ChecklistItemData;
+      completed?: boolean;
+      value?: string | null;
+    }>;
+  }
+};

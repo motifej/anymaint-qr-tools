@@ -1,5 +1,6 @@
 import { Schema, model, Model, InferSchemaType } from 'mongoose';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
 
 export const samlRequestSchema = new Schema(
   {
@@ -10,4 +11,6 @@ export const samlRequestSchema = new Schema(
 );
 
 export const SamlRequest: Model<any> = model('SamlRequest', samlRequestSchema);
-export type SamlRequestData = ApiWithIds<InferSchemaType<typeof samlRequestSchema>>;
+export type SamlRequestData = ApiWithIds<InferSchemaType<typeof samlRequestSchema>> & {
+  company: CompanyData;
+};

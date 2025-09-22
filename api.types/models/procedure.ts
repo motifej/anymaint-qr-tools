@@ -1,5 +1,7 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
+import { UserData } from "./user";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 const tasklist = new Schema({
@@ -50,4 +52,8 @@ ProcedureSchema.plugin(AutoIncrement, {
 ProcedureSchema.index({ id_num: 1 }, { unique: true });
 
 export const Procedure: Model<any> = model("Procedure", ProcedureSchema);
-export type ProcedureData = ApiWithIds<InferSchemaType<typeof ProcedureSchema>>;
+export type ProcedureData = ApiWithIds<InferSchemaType<typeof ProcedureSchema>> & {
+  company: CompanyData;
+  createdBy: UserData;
+  updatedBy: UserData;
+};

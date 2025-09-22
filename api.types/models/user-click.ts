@@ -1,5 +1,7 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
+import { UserData } from "./user";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 export const userClickSchema = new Schema(
@@ -37,4 +39,7 @@ export const UserClick: Model<any> = model(
   userClickSchema,
   "userClicks"
 );
-export type UserClickData = ApiWithIds<InferSchemaType<typeof userClickSchema>>;
+export type UserClickData = ApiWithIds<InferSchemaType<typeof userClickSchema>> & {
+    company: CompanyData;
+    user: UserData;
+};

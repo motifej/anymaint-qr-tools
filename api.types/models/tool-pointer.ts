@@ -1,5 +1,8 @@
 import { Schema, model, Model, FlattenMaps, InferSchemaType } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { ToolData } from './tool';
+import { UserData } from './user';
 
 export interface IToolPointer {
   toJSON(): () => FlattenMaps<any> | undefined;
@@ -34,5 +37,9 @@ export const toolPointerSchema = new Schema<IToolPointer>(
 
 toolPointerSchema.index({ company: 1 }, { unique: true });
 
-export type ToolPointerData = ApiWithIds<InferSchemaType<typeof toolPointerSchema>>;
+export type ToolPointerData = ApiWithIds<InferSchemaType<typeof toolPointerSchema>> & {
+  company: CompanyData;
+  tools: [ToolData];
+  updatedBy: UserData;
+};
 export const ToolPointer = model<IToolPointer, ToolPointerModel>('ToolPointer', toolPointerSchema);

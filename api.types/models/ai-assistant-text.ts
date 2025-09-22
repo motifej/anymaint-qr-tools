@@ -1,5 +1,7 @@
 import { Schema, model, Model, InferSchemaType, FlattenMaps } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { UserData } from './user';
 
 export interface IAIAssistantText {
   toJSON(): () => FlattenMaps<any> | undefined;
@@ -41,5 +43,8 @@ export const aIAssistantTextSchema = new Schema<IAIAssistantText>(
   },
 );
 
-export type AIAssistantTextData = ApiWithIds<InferSchemaType<typeof aIAssistantTextSchema>>;
+export type AIAssistantTextData = ApiWithIds<InferSchemaType<typeof aIAssistantTextSchema>> & {
+  company: CompanyData;
+  user: UserData;
+};
 export const AIAssistantText = model<IAIAssistantText, AIAssistantTextModel>('AIAssistantText', aIAssistantTextSchema);

@@ -1,5 +1,8 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
+import { EventData } from "./event";
+import { UserData } from "./user";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 const eventChecklist = new Schema({
@@ -56,4 +59,8 @@ export const SignatureAuditTrail: Model<any> = model(
   "signatureAuditTrails"
 );
 
-export type SignatureAuditTrailData = ApiWithIds<InferSchemaType<typeof signatureAuditTrailSchema>>;
+export type SignatureAuditTrailData = ApiWithIds<InferSchemaType<typeof signatureAuditTrailSchema>> & {
+  company: CompanyData;
+  event: EventData;
+  user: UserData;
+};

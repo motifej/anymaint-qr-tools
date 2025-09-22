@@ -1,6 +1,6 @@
 import mongoose, { Schema, model, Model, PopulatedDoc, FlattenMaps, InferSchemaType } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
-import { IDataFormat } from './data-format';
+import { DataFormatData, IDataFormat } from './data-format';
 import {
   FORMULA_MEASUREMENT_TYPE,
   FUNCTION_TYPE,
@@ -9,8 +9,11 @@ import {
   MEASUREMENT_TYPE,
   USL_KIND,
 } from '../constants/enums/enums';
-import { IUnit } from './unit';
+import { IUnit, UnitData } from './unit';
 import { IPart } from './part';
+import { CompanyData } from './company';
+import { ToolData } from './tool';
+import { UserData } from './user';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export const measurementFrequencies = [30, 60, 90, 120, 150, 180, 210, 240, 480, 1440, 2880, 7200, 10080, 20160];
@@ -220,5 +223,11 @@ measurementSchema.plugin(AutoIncrement, {
 
 measurementSchema.index({ id_num: 1 }, { unique: true });
 
-export type MeasurementData = ApiWithIds<InferSchemaType<typeof measurementSchema>>;
+export type MeasurementData = ApiWithIds<InferSchemaType<typeof measurementSchema>> & {
+  company: CompanyData;
+  tool: ToolData;
+  unit: UnitData;
+  format: DataFormatData;
+  updatedBy: UserData;
+};
 export const Measurement = model<IMeasurement, MeasurementModel>('Measurement', measurementSchema);

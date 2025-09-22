@@ -3,6 +3,7 @@ import * as bcrypt from 'bcrypt-nodejs';
 import mongoose, { Schema, Model, InferSchemaType, CallbackError, model } from 'mongoose';
 import type { ApiWithIds } from "../common/to-api";
 import validator from 'validator';
+import { CompanyData } from './company';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export const userSchema = new Schema(
@@ -172,5 +173,8 @@ userSchema.set('toJSON', {
 });
 userSchema.index({ id_num: 1 }, { unique: true });
 
-export type UserData = ApiWithIds<InferSchemaType<typeof userSchema>>;
+export type UserData = ApiWithIds<InferSchemaType<typeof userSchema>> & {
+    company: CompanyData;
+    updatedBy: UserData;
+};
 export const User: Model<any> = model('User', userSchema);

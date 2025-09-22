@@ -1,5 +1,6 @@
 import { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
 
 export const sizeSchema = new Schema(
   {
@@ -29,4 +30,6 @@ export const sizeSchema = new Schema(
 sizeSchema.index({ company: 1 }, { unique: true });
 
 export const Size: Model<any> = model("Size", sizeSchema);
-export type SizeData = ApiWithIds<InferSchemaType<typeof sizeSchema>>;
+export type SizeData = ApiWithIds<InferSchemaType<typeof sizeSchema>> & {
+  company: CompanyData;
+};

@@ -1,5 +1,6 @@
 import mongoose, { Schema, model, Model, FlattenMaps, InferSchemaType } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export interface IUnit {
@@ -58,5 +59,7 @@ unitSchema.plugin(AutoIncrement, {
 
 unitSchema.index({ id_num: 1 }, { unique: true });
 
-export type UnitData = ApiWithIds<InferSchemaType<typeof unitSchema>>;
+export type UnitData = ApiWithIds<InferSchemaType<typeof unitSchema>> & {
+    company: CompanyData;
+};
 export const Unit = model<IUnit, UnitModel>('Unit', unitSchema);

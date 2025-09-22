@@ -1,5 +1,7 @@
 import { Schema, InferSchemaType, Model, FlattenMaps, model } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { ToolData } from './tool';
 
 export interface IDrawingTool {
   toJSON(): () => FlattenMaps<any> | undefined;
@@ -68,5 +70,9 @@ export const drawingToolSchema = new Schema<IDrawingTool>(
   },
 );
 
-export type DrawingToolData = ApiWithIds<InferSchemaType<typeof drawingToolSchema>>;
+export type DrawingToolData = ApiWithIds<InferSchemaType<typeof drawingToolSchema>> & {
+  company: CompanyData;
+  group: ToolData;
+  tool: ToolData;
+};
 export const DrawingTool = model<IDrawingTool, DrawingToolModel>('DrawingTool', drawingToolSchema);

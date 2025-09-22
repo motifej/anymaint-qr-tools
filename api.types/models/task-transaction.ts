@@ -1,5 +1,10 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from 'mongoose';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { ChecklistItemData } from './checklist-item';
+import { ToolData } from './tool';
+import { EventData } from './event';
+import { UserData } from './user';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export const taskTransactionSchema = new Schema(
@@ -27,4 +32,11 @@ taskTransactionSchema.plugin(AutoIncrement, {
 taskTransactionSchema.index({ id_num: 1 }, { unique: true });
 
 export const TaskTransaction: Model<any> = model('TaskTransaction', taskTransactionSchema, 'taskTransactions');
-export type TaskTransactionData = ApiWithIds<InferSchemaType<typeof taskTransactionSchema>>;
+export type TaskTransactionData = ApiWithIds<InferSchemaType<typeof taskTransactionSchema>> & {
+  company: CompanyData;
+  task: ChecklistItemData;
+  tool: ToolData;
+  event: EventData;
+  worker: UserData;
+  user: UserData;
+};

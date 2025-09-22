@@ -1,8 +1,10 @@
 import mongoose, { Schema, model, Model, PopulatedDoc, FlattenMaps, InferSchemaType } from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
-import { IMeasurement, formulaSchema } from './measurement';
+import { IMeasurement, MeasurementData, formulaSchema } from './measurement';
 import { MEASUREMENT_STATUS, MEASUREMENT_TYPE } from '../constants/enums/enums';
-import { IMeasurementResult } from './measurement-result';
+import { IMeasurementResult, MeasurementResultData } from './measurement-result';
+import { CompanyData } from './company';
+import { UserData } from './user';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export interface IMeasurementResultLog {
@@ -162,5 +164,10 @@ measurementResultLogSchema.plugin(AutoIncrement, {
 
 measurementResultLogSchema.index({ id_num: 1 }, { unique: true });
 
-export type MeasurementResultLogData = ApiWithIds<InferSchemaType<typeof measurementResultLogSchema>>;
+export type MeasurementResultLogData = ApiWithIds<InferSchemaType<typeof measurementResultLogSchema>> & {
+  company: CompanyData;
+  measurement: MeasurementData;
+  data: MeasurementResultData;
+  updatedBy: UserData;
+};
 export const MeasurementResultLog = model<IMeasurementResultLog, MeasurementResultLogModel>('MeasurementResultLog', measurementResultLogSchema);

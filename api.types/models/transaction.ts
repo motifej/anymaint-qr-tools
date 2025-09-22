@@ -1,5 +1,11 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from 'mongoose';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { PartData } from './part';
+import { ToolData } from './tool';
+import { EventData } from './event';
+import { MeasurementResultData } from './measurement-result';
+import { UserData } from './user';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 
@@ -38,4 +44,11 @@ transactionSchema.plugin(AutoIncrement, {
 transactionSchema.index({ id_num: 1 }, { unique: true });
 
 export const Transaction: Model<any> = model('Transaction', transactionSchema);
-export type TransactionData = ApiWithIds<InferSchemaType<typeof transactionSchema>>;
+export type TransactionData = ApiWithIds<InferSchemaType<typeof transactionSchema>> & {
+    company: CompanyData;
+    part: PartData;
+    tool: ToolData;
+    event: EventData;
+    measurementResult: MeasurementResultData;
+    updatedBy: UserData;
+};

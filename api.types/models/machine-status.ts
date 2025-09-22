@@ -1,5 +1,9 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from 'mongoose';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
+import { UserData } from './user';
+import { ToolData } from './tool';
+import { DepartmentData } from './department';
 const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 export const machineStatusesSchema = new Schema(
@@ -52,4 +56,11 @@ machineStatusesSchema.plugin(AutoIncrement, {
 machineStatusesSchema.index({ id_num: 1 }, { unique: true });
 
 export const MachineStatus: Model<any> = model('MachineStatus', machineStatusesSchema, 'machineStatuses');
-export type MachineStatusData = ApiWithIds<InferSchemaType<typeof machineStatusesSchema>>;
+export type MachineStatusData = ApiWithIds<InferSchemaType<typeof machineStatusesSchema>>  & {
+  company: CompanyData;
+  createdBy: UserData;
+  tool: ToolData;
+  group: ToolData;
+  worker: UserData;
+  workerDepartment: DepartmentData;
+};

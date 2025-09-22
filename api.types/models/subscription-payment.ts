@@ -1,5 +1,6 @@
 import {Schema, model, Model, InferSchemaType} from 'mongoose';
 import type { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
 
 export const subscriptionPaymentSchema = new Schema({
     company: {type: 'ObjectId', ref: 'Company'},
@@ -26,5 +27,7 @@ export const subscriptionPaymentSchema = new Schema({
     }
 });
 
-export type SubscriptionPaymentData = ApiWithIds<InferSchemaType<typeof subscriptionPaymentSchema>>;
+export type SubscriptionPaymentData = ApiWithIds<InferSchemaType<typeof subscriptionPaymentSchema>> & {
+  company: CompanyData;
+};
 export const SubscriptionPayment: Model<any> = model('SubscriptionPayment', subscriptionPaymentSchema);

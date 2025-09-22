@@ -3,6 +3,7 @@ import type { ApiWithIds } from "../common/to-api";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 import { ICompany } from "../interfaces/company";
 import { IUser } from "../interfaces/user";
+import { CompanyData } from "./company";
 
 export interface IBackupS3 {
   _id?: Schema.Types.ObjectId | string;
@@ -39,5 +40,7 @@ backupS3Schema.plugin(AutoIncrement, {
 });
 backupS3Schema.index({ id_num: 1 }, { unique: true });
 
-export type BackupS3Data = ApiWithIds<InferSchemaType<typeof backupS3Schema>>;
+export type BackupS3Data = ApiWithIds<InferSchemaType<typeof backupS3Schema>> & {
+  company: CompanyData;
+};
 export const BackupS3 = model<IBackupS3, BackupS3Model>("BackupS3", backupS3Schema);

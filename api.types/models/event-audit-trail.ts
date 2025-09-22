@@ -1,5 +1,7 @@
 import mongoose, { Schema, model, Model, InferSchemaType } from "mongoose";
 import { ApiWithIds } from "../common/to-api";
+import { CompanyData } from "./company";
+import { EventData } from "./event";
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 
 export const eventAuditTrailSchema = new Schema(
@@ -37,4 +39,7 @@ export const EventAuditTrail: Model<any> = model(
   "eventAuditTrails"
 );
 
-export type EventAuditTrailData = ApiWithIds<InferSchemaType<typeof eventAuditTrailSchema>>;
+export type EventAuditTrailData = ApiWithIds<InferSchemaType<typeof eventAuditTrailSchema>> & {
+  company: CompanyData;
+  event: EventData;
+};

@@ -1,6 +1,7 @@
 import { Schema, model, Model, InferSchemaType } from 'mongoose';
 import uniqueValidator from 'mongoose-unique-validator';
 import { ApiWithIds } from '../common/to-api';
+import { CompanyData } from './company';
 
 export const customFieldSchema = new Schema({
     company: { type: 'ObjectId', ref: 'Company' },
@@ -76,4 +77,6 @@ export const customFieldSchema = new Schema({
 customFieldSchema.plugin(uniqueValidator);
 export const CustomField: Model<any> = model('CustomField', customFieldSchema);
 
-export type CustomFieldData = ApiWithIds<InferSchemaType<typeof customFieldSchema>>;
+export type CustomFieldData = ApiWithIds<InferSchemaType<typeof customFieldSchema>> & {
+    company: CompanyData;
+};

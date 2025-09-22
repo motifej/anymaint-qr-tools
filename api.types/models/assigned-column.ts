@@ -9,4 +9,3 @@ export const assignedColumnSchema = new Schema({
 
 export type AssignedColumnData = ApiWithIds<InferSchemaType<typeof assignedColumnSchema>>;
 export const AssignedColumn: Model<any> = model('AssignedColumn', assignedColumnSchema);
-

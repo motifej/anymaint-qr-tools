@@ -7,6 +7,8 @@ import LoginForm from './components/LoginForm';
 import PluginForm from './components/PluginForm';
 import App from '../src/App';
 import * as auth from '../coreApi/auth';
+import LogoutButton from './components/LogoutButton';
+
 
 function AuthModule() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -17,12 +19,11 @@ function AuthModule() {
   const [queryParams, setQueryParams] = useState<Record<string, string> | null>(null);
 
   useEffect(() => {
-    // Check for token on initial load
     const token = localStorage.getItem('_token');
     if (token) {
       setIsLoggedIn(true);
     }
-    setIsCheckingSession(false); // Finished checking for token
+    setIsCheckingSession(false);
   }, []);
 
   const handleLogin = async (loginData: { username: string, password: string, remember: boolean }) => {
@@ -58,6 +59,13 @@ function AuthModule() {
     setIsLaunched(true);
   };
 
+  const handleLogout = () => {
+    localStorage.clear();
+    setIsLoggedIn(false);
+    setIsLaunched(false);
+    setQueryParams(null);
+  };
+
   if (isCheckingSession) {
       return <div className="loading-container">Checking session...</div>;
   }
@@ -66,12 +74,17 @@ function AuthModule() {
       return <LoginForm onLogin={handleLogin} loading={isLoggingIn} error={loginError} />;
   }
 
-  if (isLaunched) {
-      return <App params={queryParams} />;
-  }
-
-  // Default page after login
-  return <PluginForm onLaunch={handleLaunch} />;
+  return (
+    <>
+      <LogoutButton onLogout={handleLogout} />
+      <div className="main-content-wrapper">
+        {isLaunched 
+          ? <App params={queryParams} /> 
+          : <PluginForm onLaunch={handleLaunch} />
+        }
+      </div>
+    </>
+  );
 }
 
 export default AuthModule;

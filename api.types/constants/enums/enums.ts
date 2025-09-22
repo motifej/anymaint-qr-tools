@@ -142,5 +142,3 @@ export enum CHART_TYPE {
   PIE = "pie",
   LINE = "line",
 }
-
-

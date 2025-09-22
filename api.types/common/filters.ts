@@ -10,4 +10,3 @@ export interface PagePaginationQuery {
   page?: string;
   limit?: string;
 }
-
