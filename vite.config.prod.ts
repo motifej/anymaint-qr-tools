@@ -3,6 +3,11 @@ import path from "path";
 
 export default defineConfig({
   root: ".",
+  server: {
+    port: 4200,
+    strictPort: true,
+    open: '/index.local.html',
+  },
   build: {
     rollupOptions: {
       input: {

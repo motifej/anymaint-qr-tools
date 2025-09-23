@@ -6,7 +6,7 @@ import React, { useMemo, useRef, useCallback } from 'react';
 import { AgGridReact } from 'ag-grid-react';
 import type { ColDef, FirstDataRenderedEvent } from 'ag-grid-community';
 
-interface AgDataTableProps<T> {
+export interface AgDataTableProps<T extends object> {
   columnDefs: ColDef[];
   rowData: T[];
   tableName?: string;
@@ -38,9 +38,8 @@ export default function AgDataTable<T extends object>({ columnDefs, rowData, tab
         rowData={rowData}
         columnDefs={columnDefs}
         defaultColDef={defaultColDef}
-        // Grid options passed as direct component props.
         ensureDomOrder={true}
-        rowSelection="multiple"
+        rowSelection={{ mode: 'multiRow' }}
         suppressDragLeaveHidesColumns={true}
         animateRows={true}
         onFirstDataRendered={onFirstDataRendered}
