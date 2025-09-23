@@ -1,8 +1,10 @@
 import { defineConfig } from "vite";
+import react from '@vitejs/plugin-react';
 import path from "path";
 
 export default defineConfig({
   root: ".",
+  plugins: [react()],
   server: {
     port: 4200,
     strictPort: true,
@@ -13,6 +15,10 @@ export default defineConfig({
       input: {
         index: path.resolve(__dirname, "index.local.html"),
       },
+      external: [
+        'ag-grid-community',
+        'ag-grid-react',
+      ],
       plugins: [
         {
           name: "rename-index-local-to-index",
