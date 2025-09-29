@@ -5,6 +5,8 @@
 import React, { useState, useEffect } from 'react';
 import FormContainer from './FormContainer';
 import formConfig from '../../link-parameters.ts';
+import { excelFileToJson } from '../../src/utils/excel';
+import { idbSet } from '../../src/utils/idb';
 
 interface PluginFormProps {
     onLaunch: (params: { [key: string]: string | boolean }) => void;
@@ -12,7 +14,8 @@ interface PluginFormProps {
 
 // --- Component ---
 function PluginForm({ onLaunch }: PluginFormProps) {
-  const [formData, setFormData] = useState<{ [key: string]: string | boolean }>({});
+  const [formData, setFormData] = useState<{ [key: string]: string | boolean | File | null }>({});
+  const [excelKey, setExcelKey] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -24,10 +27,12 @@ function PluginForm({ onLaunch }: PluginFormProps) {
         throw new Error('Invalid configuration: "fields" array is missing or not an array.');
       }
 
-      const initialData: { [key: string]: string | boolean } = {};
+      const initialData: { [key: string]: string | boolean | File | null } = {};
       formConfig.fields.forEach((field) => {
         if (field.type === 'checkbox') {
           initialData[field.name] = false;
+        } else if (field.type === 'file') {
+          initialData[field.name] = null;
         } else if (field.type === 'date') {
           initialData[field.name] = new Date().toISOString().split('T')[0];
         } else {
@@ -43,16 +48,43 @@ function PluginForm({ onLaunch }: PluginFormProps) {
     }
   }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value, type } = e.target;
+  const handleChange = async (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value, type } = e.target as HTMLInputElement;
+    if (type === 'file') {
+      const files = (e.target as HTMLInputElement).files;
+      const file = files && files[0] ? files[0] : null;
+      setFormData(prev => ({ ...prev, [name]: file }));
+      if (file) {
+        const key = `excel:${file.name}:${file.size}:${file.lastModified}`;
+        try {
+          const json = await excelFileToJson(file);
+          await idbSet(key, json);
+          setExcelKey(key);
+          console.log('Excel stored in IDB under key:', key);
+        } catch (err) {
+          console.error('Failed to parse/store Excel file', err);
+        }
+      } else {
+        setExcelKey(null);
+      }
+      return;
+    }
     const isCheckbox = type === 'checkbox';
     const inputValue = isCheckbox ? (e.target as HTMLInputElement).checked : value;
     setFormData(prev => ({ ...prev, [name]: inputValue }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    onLaunch(formData);
+    const plainParams: { [key: string]: string | boolean } = {};
+    Object.entries(formData).forEach(([k, v]) => {
+      if (v instanceof File || v === null) return;
+      plainParams[k] = v as (string | boolean);
+    });
+    if (excelKey) {
+      plainParams['excelKey'] = excelKey;
+    }
+    onLaunch(plainParams);
   };
 
   const renderField = (field) => {
@@ -86,6 +118,15 @@ function PluginForm({ onLaunch }: PluginFormProps) {
             />
             <label htmlFor={field.name} className="form-check-label">{field.label}</label>
           </div>
+        );
+      case 'file':
+        return (
+          <input
+            {...commonProps}
+            type="file"
+            onChange={handleChange}
+            accept={field.accept || '.xlsx,.xls'}
+          />
         );
       default: // text, date, email
         return (

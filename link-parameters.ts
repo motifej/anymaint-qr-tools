@@ -16,6 +16,12 @@ export default {
       "label": "Launch Date",
       "placeholder": "Enter current date",
     },
+    {
+      "type": "file",
+      "name": "excelFile",
+      "label": "Excel File",
+      "accept": ".xlsx,.xls"
+    },
   
     // {
     //   "type": "email",
