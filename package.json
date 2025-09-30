@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@types/bcrypt-nodejs": "^0.0.31",
+    "@vitejs/plugin-react": "^5.0.4",
     "@types/crypto-js": "^4.2.2",
     "@types/node": "^22.14.0",
     "mongoose": "^6.13.0",
