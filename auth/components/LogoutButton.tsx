@@ -11,7 +11,7 @@ interface LogoutButtonProps {
 const LogoutButton = ({ onLogout }: LogoutButtonProps) => {
   const buttonStyle: React.CSSProperties = {
     position: 'fixed',
-    top: '1rem',
+    top: '15px',
     right: '1rem',
     zIndex: 1050,
   };

@@ -6,6 +6,7 @@ import React, { useState, useEffect } from 'react';
 import api from './api';
 import { EventHistory, MainPage } from './pages';
 import { EventData } from '../api.types/models';
+import { Footer, Header } from './components';
 
 type Page = 'main' | 'eventHistory';
 
@@ -72,12 +73,16 @@ function App({ params: propParams }: { params?: Record<string, string> }) {
 
 
   return (
-    <div className="container py-4">
-      <div className="card shadow-sm mx-auto">
-        <div className="card-body">
-          {renderContent()}
+    <div className="d-flex flex-column min-vh-100">
+      <Header />
+      <main className="container py-4">
+        <div className="card shadow-sm mx-auto">
+          <div className="card-body">
+            {renderContent()}
+          </div>
         </div>
-      </div>
+      </main>
+      {/* <Footer /> */}
     </div>
   );
 }

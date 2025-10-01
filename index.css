@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Rubik:wght@400;500;700&display=swap");
 
 :root {
   --white: #FFFFFF;
@@ -28,22 +28,37 @@
 }
 
 body {
-  font-family: 'Roboto', sans-serif;
-  background-color: #f0f2f5;
+  font-family: "Montserrat, Rubik", sans-serif;
+  background-color: #f5f7fa;
 }
 
 .loading-container {
-  /* Центрирование сообщения "Checking session..." на весь экран */
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   width: 100%;
   color: var(--grey-c--05);
-  font-size: 1.25rem; /* Соответствует размеру h5 из Bootstrap */
+  font-size: 1.25rem;
   font-weight: 500;
 }
 
-.main-content-wrapper {
-  padding-top: 2rem;
+/* AnyMaint theme alignments */
+.btn-primary { background-color: var(--primary-c); border-color: #006D9E; }
+.btn-outline-secondary { color: var(--grey-c--05); border-color: var(--grey-c--025); }
+
+.header-bar { background: var(--primary-c); color: var(--white); }
+.footer-bar { background: #0f1014; color: var(--white); }
+
+.btn-logout {
+  height: 40px;
+  background: #FF5656 !important;
+  color: #fff !important;
+  border: 1px solid #D92D2D !important;
+  font-size: 14px !important;
+  border-radius: 7px;
+  font-weight: 700 !important;
+  padding: 8px 16px;
+  line-height: 14px;
+  font-family: "Montserrat, Rubik";
 }
