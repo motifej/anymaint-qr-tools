@@ -5,7 +5,11 @@
 import React, { useMemo } from 'react';
 import AgDataTable from '../components/AgDataTable';
 import type { ColDef, ValueGetterParams } from 'ag-grid-community';
-import type { EventData } from '../../api.types/models';
+import { EventData } from '@/interfaces/api/events';
+import { ToolData } from "@/interfaces/api/tools";
+import { MachineStatusData } from "@/interfaces/api/machine-status";
+import { UserData } from "@/interfaces/api/user";
+
 
 interface EventHistoryProps {
   history: EventData[];
@@ -32,25 +36,25 @@ const EventHistory: React.FC<EventHistoryProps> = ({ history, loading, error }) 
     {
       headerName: 'TOOL NAME',
       field: 'tool.name',
-      valueGetter: (p: ValueGetterParams<EventData>) => p?.data?.tool?.name || '',
+      valueGetter: (p: ValueGetterParams<EventData>) => (p?.data?.tool as ToolData)?.name || '',
       flex: 1,
     },
     {
       headerName: 'TOOL ID',
       field: 'tool.id_num',
-      valueGetter: (p: ValueGetterParams<EventData>) => p?.data?.tool?.id_num || '',
+      valueGetter: (p: ValueGetterParams<EventData>) => (p?.data?.tool as ToolData)?.id_num || '',
       width: 140,
     },
     {
       headerName: 'TYPE',
       field: 'machineStatus.name',
-      valueGetter: (p: ValueGetterParams<EventData>) => p.data?.machineStatus?.name || p.data?.status || '',
+      valueGetter: (p: ValueGetterParams<EventData>) => (p.data?.machineStatus as MachineStatusData)?.name || p.data?.status || '',
       width: 220,
     },
     {
       headerName: 'WORKER',
       field: 'worker.username',
-      valueGetter: (p: ValueGetterParams<EventData>) => p?.data?.worker?.username || '',
+      valueGetter: (p: ValueGetterParams<EventData>) => (p?.data?.worker as UserData)?.username || '',
       width: 180,
     },
     {

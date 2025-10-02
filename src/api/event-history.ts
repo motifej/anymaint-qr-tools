@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
 */
 import { apiFetch } from '../../coreApi/client';
-import { EventData } from '../../api.types/models';
+import { EventData } from '../../interfaces/api';
 
 /**
  * Fetches the event history.
