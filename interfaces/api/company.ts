@@ -1,4 +1,4 @@
-import type { EmailColumnData } from "./emailColumn";
+import type { EmailColumnData } from "./email-columns";
 import { SizeData } from "./size";
 import { FileData } from "./files";
 import { ToolData } from "./tools";
