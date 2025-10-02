@@ -8,6 +8,7 @@
 
   --default-c: #21A7E2;
 
+  --grey-c--l: #e4e9ef;
   --grey-c: #B7BBC0;
   --grey-c--025: #BBBDBF;
   --grey-c--05: #74787A; 
@@ -29,7 +30,7 @@
 
 body {
   font-family: "Montserrat, Rubik", sans-serif;
-  background-color: #f5f7fa;
+  background-color: var(--grey-c--l) !important;
 }
 
 .loading-container {
