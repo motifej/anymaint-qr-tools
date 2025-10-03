@@ -26,6 +26,25 @@ Important: do not perform local git commit/push for this project manually. Synch
 ### Template changes
 If you are modifying the template, after finishing in Google AI Studio make sure to click “Save” and “Sync with Git”. Local manual commits/pushes are not allowed — all changes must reach the repository via synchronization from Google AI Studio.
 
+## Data Transfer from Main Application
+
+### Passing Parameters (Simple Values)
+To pass simple parameters from the main application to the plugin, add them to the URL query string:
+
+```
+https://plugin-url.com?param1=value1&param2=value2
+```
+
+The plugin can access these parameters using standard URL search parameters or the `URLSearchParams` API.
+
+### Passing Objects (Files and Complex Data)
+To pass objects, files, or complex data structures from the main application to the plugin:
+
+1. **Save to IndexedDB**: The main application should save the object/file to IndexedDB with a specific key structure
+2. **Plugin Retrieval**: The plugin retrieves the data from IndexedDB using the same key structure
+
+For file transfers, the main application should save the file as a Blob or ArrayBuffer in IndexedDB, and the plugin can retrieve it for processing.
+
 ## Notes
 - The project uses Vite. For preview you can use:
 ```bash
