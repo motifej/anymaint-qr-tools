@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
 */
-const DB_NAME = 'anymaint-local';
+const DB_NAME = 'anymaint';
 const STORE = 'uploaded-json';
 const DB_VERSION = 1;
 

@@ -41,7 +41,47 @@ The plugin can access these parameters using standard URL search parameters or t
 To pass objects, files, or complex data structures from the main application to the plugin:
 
 1. **Save to IndexedDB**: The main application should save the object/file to IndexedDB with a specific key structure
-2. **Plugin Retrieval**: The plugin retrieves the data from IndexedDB using the same key structure
+
+**IndexedDB Configuration:**
+- Database name: `anymaint`
+- Object Store name: `uploaded-json`
+- Database version: `1`
+
+**Example - Saving data in main application:**
+```javascript
+const DB_NAME = 'anymaint';
+const STORE = 'uploaded-json';
+const DB_VERSION = 1;
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE)) {
+        db.createObjectStore(STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveData(key, value) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+    tx.objectStore(STORE).put(value, key);
+  });
+}
+
+// Usage example: save file or object
+await saveData('myDataKey', { /* your data */ });
+```
+
+2. **Plugin Retrieval**: The plugin retrieves the data from IndexedDB using the same key structure (see `src/utils/idb.ts` for helper functions)
 
 For file transfers, the main application should save the file as a Blob or ArrayBuffer in IndexedDB, and the plugin can retrieve it for processing.
 
